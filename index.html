@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ASIA AIRLINES</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #faf6f7;
+      color: #2c2c2c;
+    }
+    header {
+      background: linear-gradient(90deg, #7b0f1d, #b22222);
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #ffcccb;
+    }
+    nav a.active {
+      border-bottom: 2px solid #ffcccb;
+      padding-bottom: 3px;
+    }
+
+    section {
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: auto;
+      animation: fadeIn 1s ease;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #7b0f1d;
+    }
+    p {
+      line-height: 1.7;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    /* Главная */
+    .hero {
+      text-align: center;
+      padding: 90px 20px;
+      background: url("https://picsum.photos/id/1011/1400/500") no-repeat center/cover;
+      color: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .hero h1 {
+      font-size: 52px;
+      animation: slideDown 1.5s ease;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+    .hero p {
+      font-size: 22px;
+      animation: fadeIn 2s ease;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    /* Галерея */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+      transition: transform 0.5s, box-shadow 0.5s;
+    }
+    .gallery img:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    /* Направления */
+    .destinations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+    .destination {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+    .destination:hover {
+      transform: translateY(-12px);
+    }
+    .destination img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .destination h3 {
+      color: #b22222;
+    }
+
+    /* Новости */
+    .news {
+      margin-top: 30px;
+    }
+    .news article {
+      background: white;
+      padding: 25px;
+      margin: 20px 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform .3s, background .3s;
+    }
+    .news article:hover {
+      transform: scale(1.02);
+      background: #fff5f5;
+    }
+    .news h3 {
+      color: #7b0f1d;
+    }
+
+    /* Команда */
+    .team {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+      width: 260px;
+      text-align: center;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      background: #fff5f5;
+    }
+    .card img {
+      width: 120px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+    .card h3 {
+      color: #7b0f1d;
+    }
+
+    /* Контакты */
+    .contacts {
+      margin-top: 30px;
+      background: #fff0f0;
+      padding: 25px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .contacts h3 {
+      color: #7b0f1d;
+    }
+
+    footer {
+      background: #7b0f1d;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    /* Анимации */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <nav>
+      <a href="#home" class="active">Главная</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#destinations">Направления</a>
+      <a href="#news">Новости</a>
+      <a href="#team">Команда</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- Главная -->
+  <section id="home">
+    <div class="hero">
+      <h1>ASIA AIRLINES</h1>
+      <p>Ваше путешествие начинается с нами</p>
+    </div>
+    <h2>О компании</h2>
+    <p>
+      ASIA AIRLINES – международная авиакомпания, соединяющая города Азии, Европы и Америки. 
+      Мы предлагаем высокий уровень комфорта, современные самолёты и заботу о каждом пассажире.
+    </p>
+    <p>
+      Наш парк состоит из более чем 120 современных лайнеров Airbus и Boeing, а сеть маршрутов охватывает 
+      более 80 городов по всему миру.
+    </p>
+  </section>
+
+  <!-- Галерея -->
+  <section id="gallery">
+    <h2>Галерея</h2>
+    <div class="gallery">
+      <img src="https://picsum.photos/id/1003/500/300" alt="Самолёт 1">
+      <img src="https://picsum.photos/id/1015/500/300" alt="Самолёт 2">
+      <img src="https://picsum.photos/id/1020/500/300" alt="Самолёт 3">
+      <img src="https://picsum.photos/id/1044/500/300" alt="Самолёт 4">
+    </div>
+  </section>
+
+  <!-- Направления -->
+  <section id="destinations">
+    <h2>Наши направления</h2>
+    <div class="destinations">
+      <div class="destination">
+        <img src="https://picsum.photos/id/1016/400/250" alt="Токио">
+        <h3>Токио</h3>
+        <p>Прямые рейсы из Алматы и Астаны.</p>
+      </div>
+      <div class="destination">
+        <img src="https://picsum.photos/id/1025/400/250" alt="Лондон">
+        <h3>Лондон</h3>
+        <p>Удобные перелёты в Европу.</p>
+      </div>
+      <div class="destination">
+        <img src="https://picsum.photos/id/1040/400/250" alt="Нью-Йорк">
+        <h3>Нью-Йорк</h3>
+        <p>США ближе, чем кажется!</p>
+      </div>
+      <div class="destination">
+        <img src="https://picsum.photos/id/1062/400/250" alt="Сингапур">
+        <h3>Сингапур</h3>
+        <p>Новый маршрут с апреля 2025 года.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Новости -->
+  <section id="news">
+    <h2>Новости</h2>
+    <div class="news">
+      <article>
+        <h3>✨ Новый маршрут: Алматы – Сингапур</h3>
+        <p>С апреля 2025 года открывается прямое сообщение между Казахстаном и Сингапуром.</p>
+      </article>
+      <article>
+        <h3>🛫 Флот пополнился Boeing 787 Dreamliner</h3>
+        <p>Современный и экологичный лайнер уже выполняет первые рейсы.</p>
+      </article>
+      <article>
+        <h3>🏆 Asia Airlines получила награду</h3>
+        <p>В 2024 году авиакомпания признана «Лучшей в Центральной Азии».</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Команда -->
+  <section id="team">
+    <h2>Наша команда</h2>
+    <div class="team">
+      <div class="card">
+        <img src="https://i.pravatar.cc/150?img=12" alt="">
+        <h3>Айгерим Садыкова</h3>
+        <p>Генеральный директор</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pravatar.cc/150?img=32" alt="">
+        <h3>Иван Петров</h3>
+        <p>Пилот</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pravatar.cc/150?img=45" alt="">
+        <h3>Мария Иванова</h3>
+        <p>Стюардесса</p>
+      </div>
+      <div class="card">
+        <img src="https://i.pravatar.cc/150?img=55" alt="">
+        <h3>Алексей Сидоров</h3>
+        <p>Технический директор</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <div class="contacts">
+      <h3>Свяжитесь с нами</h3>
+      <p>Email: info@asiaairlines.com</p>
+      <p>Телефон: +7 (999) 123-45-67</p>
+      <p>Адрес: Алматы, Казахстан</p>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer>
+    <p>© 2025 ASIA AIRLINES. Все права защищены.</p>
+  </footer>
+
+  <!-- Скрипт плавной навигации -->
+  <script>
+    const links = document.querySelectorAll("nav a");
+    const sections = document.querySelectorAll("section");
+
+    links.forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const id = link.getAttribute("href").substring(1);
+
+        sections.forEach(s => s.style.display = "none");
+        document.getElementById(id).style.display = "block";
+
+        links.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+
+    // при загрузке показываем главную
+    sections.forEach(s => s.style.display = "none");
+    document.getElementById("home").style.display = "block";
+  </script>
+</body>
+</html>
